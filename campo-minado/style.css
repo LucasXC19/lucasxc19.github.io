@@ -1,0 +1,49 @@
+/* =========================================================================
+ * STYLE.CSS - ESTILIZAÇÃO DO JOGO CAMPO MINADO
+ * =========================================================================
+ * Define a aparência visual, o layout e o design das células do tabuleiro.
+ ========================================================================= */
+
+/* Configuração global do corpo da página */
+body {
+    font-family: Arial, sans-serif; /* Define a fonte padrão para uma leitura limpa */
+    display: flex;                   /* Ativa o layout Flexbox para alinhamento */
+    flex-direction: column;          /* Organiza os elementos verticalmente (um abaixo do outro) */
+    align-items: center;             /* Centraliza os elementos horizontalmente na tela */
+}
+
+/* Container principal que abriga o tabuleiro do jogo */
+#board {
+    display: grid;                   /* Utiliza o sistema de Grid CSS para criar a grade de células */
+    gap: 2px;                        /* Cria um espaçamento de 2 pixels entre cada célula */
+    margin-top: 20px;                /* Adiciona uma margem superior para distanciar do título */
+}
+
+/* Estilização base para cada célula individual do tabuleiro */
+.cell {
+    width: 30px;                     /* Largura fixa da célula */
+    height: 30px;                    /* Altura fixa da célula, mantendo o formato quadrado */
+    background-color: #ccc;          /* Cor de fundo inicial (cinza claro) representando o bloco fechado */
+    border: 1px solid #999;          /* Borda cinza um pouco mais escura para dar relevo */
+    display: flex;                   /* Usa Flexbox interno para centralizar o conteúdo (número ou ícone) */
+    align-items: center;             /* Centraliza verticalmente */
+    justify-content: center;         /* Centraliza horizontalmente */
+    font-weight: bold;               /* Deixa o texto/número em negrito para melhor visualização */
+    cursor: pointer;                 /* Altera o cursor do mouse para indicar que o elemento é clicável */
+}
+
+/* Estado da célula quando ela é revelada (clicada pelo jogador) */
+.cell.revealed {
+    background-color: #ddd;          /* Altera o fundo para um cinza ligeiramente mais claro */
+    border-color: #bbb;              /* Suaviza a cor da borda na célula aberta */
+}
+
+/* Estado visual quando o jogador clica em uma mina (Derrota) */
+.cell.mine {
+    background-color: red;           /* Muda o fundo da célula para vermelho para destacar a bomba */
+}
+
+/* Estado visual quando o jogador coloca uma bandeira para marcar uma suspeita */
+.cell.flagged {
+    background-color: orange;        /* Pinta o fundo da célula de laranja para sinalizar a marcação */
+}
