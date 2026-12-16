@@ -20,8 +20,9 @@ let minesLocation = [];  // Array auxiliar com as coordenadas das minas (formato
  */
 function startGame() {
     const boardElement = document.getElementById('board');
-    // Ajusta o grid CSS dinamicamente com base no número de colunas
-    boardElement.style.gridTemplateColumns = `repeat(${COL}, 30px)`;
+    // Ajusta o grid CSS dinamicamente com base no número de colunas e espaço disponível
+    boardElement.style.gridTemplateColumns = `repeat(${COL}, minmax(0, 1fr))`;
+    boardElement.style.gridTemplateRows = `repeat(${ROW}, minmax(0, 1fr))`;
     boardElement.innerHTML = ''; // Limpa os elementos visuais antigos
     board = [];
     minesLocation = [];
@@ -39,12 +40,12 @@ function startGame() {
                 neighborMines: 0      // Contador de minas adjacentes
             };
             row.push(cell);
-            
+
             // Criação do elemento HTML da célula
             let cellElement = document.createElement('div');
             cellElement.id = `${r}-${c}`; // ID único para fácil recuperação no DOM
             cellElement.classList.add('cell');
-            
+
             // Associação de eventos de mouse (Click Esquerdo para revelar, Direito para bandeira)
             cellElement.addEventListener('click', () => revealCell(r, c));
             cellElement.addEventListener('contextmenu', (e) => {
@@ -74,7 +75,7 @@ function startGame() {
     for (let r = 0; r < ROW; r++) {
         for (let c = 0; c < COL; c++) {
             if (board[r][c].mine) continue; // Pula o cálculo se a própria célula for uma mina
-            
+
             let mines = 0;
             // Verifica as 8 células ao redor (redor imediato)
             for (let dr = -1; dr <= 1; dr++) {
@@ -98,12 +99,12 @@ function revealAllMines() {
     for (let r = 0; r < ROW; r++) {
         for (let c = 0; c < COL; c++) {
             let cell = board[r][c];
-            
+
             // Verifica se a célula existe e é uma mina
             if (cell && cell.mine) {
                 minesFound++;
                 console.log(`Mina encontrada na posição (${r}, ${c})`);
-                
+
                 const element = document.getElementById(`${r}-${c}`);
                 console.log('Elemento em', r, c, ':', element);
                 if (element) {
@@ -117,12 +118,11 @@ function revealAllMines() {
         }
     }
     console.log(`Total de minas processadas: ${minesFound}`);
-    
+
     setTimeout(() => {
-    alert('Game Over!');
-    startGame();
+        alert('Game Over!');
+        startGame();
     }, 50);
-    
 }
 
 /**
@@ -134,7 +134,7 @@ function revealCell(r, c) {
     let cell = board[r][c];
     // Impede a ação se a célula já estiver aberta ou marcada com bandeira
     if (cell.revealed || cell.flagged) return;
-    
+
     cell.revealed = true;
     let element = document.getElementById(`${r}-${c}`);
     element.classList.add('revealed');
@@ -171,7 +171,7 @@ function toggleFlag(r, c) {
     let cell = board[r][c];
     // Não é possível colocar bandeira em células que já foram reveladas
     if (cell.revealed) return;
-    
+
     cell.flagged = !cell.flagged; // Inverte o estado booleano
     let element = document.getElementById(`${r}-${c}`);
     element.classList.toggle('flagged');
