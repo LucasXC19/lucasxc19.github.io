@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code — Ler e Gerar</title>
+  <link rel="stylesheet" href="../assets/hub-nav.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <a class="back-to-hub" href="../">← Voltar à tela inicial</a>
+
+    <header class="header">
+      <h1>QR Code</h1>
+      <p class="subtitle">Leia códigos pela câmera ou imagem, ou gere um QR Code na hora.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Modo da ferramenta">
+      <button id="tabRead" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="panelRead">
+        Ler QR Code
+      </button>
+      <button id="tabGenerate" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panelGenerate">
+        Gerar QR Code
+      </button>
+    </div>
+
+    <!-- ABA 1: LER -->
+    <section id="panelRead" class="card tab-panel active" role="tabpanel" aria-labelledby="tabRead">
+      <div class="controls">
+        <button id="btnStart" class="btn btn-primary" type="button">Iniciar câmera</button>
+        <button id="btnStop" class="btn btn-secondary" type="button" disabled>Parar</button>
+        <label class="btn btn-secondary file-label">
+          Ler imagem
+          <input id="fileInput" type="file" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <div id="reader" class="reader-box"></div>
+      <p id="statusText" class="status">Câmera desligada.</p>
+
+      <div class="result-box">
+        <span class="result-label">Conteúdo lido</span>
+        <textarea id="resultText" rows="3" readonly placeholder="O texto ou link do QR Code aparecerá aqui..."></textarea>
+        <div class="result-actions">
+          <button id="btnCopy" class="btn btn-secondary" type="button" disabled>Copiar</button>
+          <a id="btnOpenLink" class="btn btn-primary disabled-link" href="#" target="_blank" rel="noopener noreferrer">Abrir link</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: GERAR -->
+    <section id="panelGenerate" class="card tab-panel" role="tabpanel" aria-labelledby="tabGenerate" hidden>
+      <form id="generateForm" class="generate-form">
+        <label for="qrInput" class="result-label">Link ou texto</label>
+        <textarea id="qrInput" rows="3" placeholder="Cole um link (https://...) ou digite qualquer texto..."></textarea>
+
+        <div class="controls">
+          <button id="btnGenerate" class="btn btn-primary" type="submit">Gerar QR Code</button>
+          <button id="btnClearGenerate" class="btn btn-secondary" type="button">Limpar</button>
+        </div>
+      </form>
+
+      <p id="genStatusText" class="status">Digite um texto ou link e clique em Gerar QR Code.</p>
+
+      <div class="qr-output-wrap">
+        <div id="qrCanvasBox" class="qr-output-box" aria-live="polite"></div>
+        <a id="btnDownloadQr" class="btn btn-secondary disabled-link" href="#" download="qrcode.png">Baixar PNG</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Capa do minissite Leitor e Gerador de QR Code">
+  <rect width="800" height="450" rx="24" fill="#0f172a" />
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#1e293b" stroke="#334155" stroke-width="2" />
+
+  
+  <rect x="110" y="95" width="260" height="260" rx="20" fill="#ffffff" />
+
+  
+  <rect x="134" y="119" width="68" height="68" rx="10" fill="#0f172a" />
+  <rect x="146" y="131" width="44" height="44" rx="5" fill="#ffffff" />
+  <rect x="157" y="142" width="22" height="22" rx="3" fill="#0f172a" />
+
+  
+  <rect x="278" y="119" width="68" height="68" rx="10" fill="#0f172a" />
+  <rect x="290" y="131" width="44" height="44" rx="5" fill="#ffffff" />
+  <rect x="301" y="142" width="22" height="22" rx="3" fill="#0f172a" />
+
+  
+  <rect x="134" y="263" width="68" height="68" rx="10" fill="#0f172a" />
+  <rect x="146" y="275" width="44" height="44" rx="5" fill="#ffffff" />
+  <rect x="157" y="286" width="22" height="22" rx="3" fill="#0f172a" />
+
+  
+  <rect x="220" y="124" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="244" y="148" width="18" height="18" rx="3" fill="#38bdf8" />
+  <rect x="220" y="172" width="18" height="18" rx="3" fill="#0f172a" />
+
+  <rect x="139" y="206" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="169" y="206" width="18" height="18" rx="3" fill="#38bdf8" />
+  <rect x="199" y="206" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="229" y="206" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="259" y="206" width="18" height="18" rx="3" fill="#38bdf8" />
+  <rect x="289" y="206" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="319" y="206" width="18" height="18" rx="3" fill="#0f172a" />
+
+  <rect x="220" y="242" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="248" y="268" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="276" y="242" width="18" height="18" rx="3" fill="#38bdf8" />
+  <rect x="276" y="274" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="306" y="256" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="220" y="302" width="18" height="18" rx="3" fill="#0f172a" />
+  <rect x="252" y="302" width="42" height="18" rx="3" fill="#0f172a" />
+  <rect x="308" y="302" width="24" height="18" rx="3" fill="#38bdf8" />
+
+  
+  <text x="415" y="180" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2">
+    FERRAMENTA WEB
+  </text>
+  <text x="415" y="232" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800">
+    QR Code
+  </text>
+  <text x="415" y="274" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">
+    Ler pela câmera ou imagem
+  </text>
+  <text x="415" y="306" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">
+    e gerar PNG na hora
+  </text>
+</svg>
