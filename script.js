@@ -28,7 +28,7 @@ const PROJETOS = [
     acao: "Baixar APK →"
   },
   {
-    imagem: "./assets/card_qr-code.svg",
+    imagem: "./assets/card_qr-code.jpeg",
     icone: "📷",
     badge: "Utilitário",
     titulo: "QR Code",

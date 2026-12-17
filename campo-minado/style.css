@@ -1,10 +1,12 @@
 :root {
   --bg: #0f172a;
   --surface: #1e293b;
+  --surface-hover: #273549;
   --border: #334155;
   --text: #f8fafc;
   --muted: #94a3b8;
   --accent: #38bdf8;
+  --accent-text: #0f172a;
   --cell-closed: #334155;
   --cell-closed-hover: #475569;
   --cell-revealed: #0f172a;
@@ -32,11 +34,11 @@ body {
 
 .game-container {
   width: 100%;
-  max-width: 460px;
+  max-width: 640px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1rem;
 }
 
 .game-header {
@@ -50,7 +52,7 @@ body {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .back-link:hover {
@@ -66,7 +68,7 @@ h1 {
 .subtitle {
   color: var(--muted);
   font-size: 0.85rem;
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
 }
 
 .board-card {
@@ -74,32 +76,150 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1rem;
-  padding: 0.85rem;
+  padding: 0.95rem;
   box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
 }
 
+/* Barra superior compacta */
+.controls-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.preset-select {
+  flex: 1 1 200px;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  padding: 0.48rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.preset-select:hover,
+.preset-select:focus {
+  border-color: var(--accent);
+}
+
+.btn-transpose {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  padding: 0.48rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-transpose:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.btn-transpose:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.game-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.75rem;
+  white-space: nowrap;
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.post-game-actions {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.post-game-actions.visible {
+  display: flex;
+}
+
+.btn-secondary-sm,
+.btn-primary-sm {
+  border-radius: 0.45rem;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-secondary-sm {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary-sm:hover {
+  border-color: var(--accent);
+}
+
+.btn-primary-sm {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  font-weight: 700;
+}
+
+.btn-primary-sm:hover {
+  filter: brightness(1.08);
+}
+
+/* Tabuleiro com casas garantidamente quadradas */
 #board {
   display: grid;
-  gap: 5px;
+  gap: 4px;
   width: 100%;
-  aspect-ratio: 1 / 1;
   user-select: none;
   touch-action: manipulation;
 }
 
 .cell {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1 / 1;
   min-width: 0;
   min-height: 0;
   background: var(--cell-closed);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.45rem;
+  border-radius: 0.38rem;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: clamp(0.95rem, 4.2vw, 1.35rem);
+  font-size: clamp(0.72rem, 2.8vw, 1.15rem);
   color: var(--text);
   cursor: pointer;
   transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
@@ -111,7 +231,7 @@ h1 {
 }
 
 .cell:active:not(.revealed) {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
 .cell.revealed {
@@ -130,12 +250,92 @@ h1 {
   border-color: #f87171;
 }
 
-@media (max-width: 380px) {
-  .board-card {
+/* Modal de fim de jogo */
+.end-game-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.78);
+  z-index: 50;
+  padding: 1rem;
+}
+
+.end-game-overlay.visible {
+  display: flex;
+}
+
+.end-game-card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 1.5rem;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.end-game-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.end-game-message {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.end-game-actions {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-modal-secondary,
+.btn-modal-primary {
+  border-radius: 0.5rem;
+  padding: 0.62rem 1.05rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.btn-modal-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.btn-modal-secondary:hover {
+  border-color: var(--accent);
+}
+
+.btn-modal-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  body {
     padding: 0.65rem;
   }
 
+  .board-card {
+    padding: 0.7rem;
+  }
+
   #board {
-    gap: 4px;
+    gap: 3px;
+  }
+
+  .cell {
+    border-radius: 0.28rem;
   }
 }
