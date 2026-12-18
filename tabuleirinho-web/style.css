@@ -1,0 +1,563 @@
+:root {
+  --bg-dark: #0f172a;
+  --panel-bg: rgba(15, 23, 42, 0.78);
+  --card-fim-bg: rgba(101, 63, 51, 0.95);
+  --text-light: #ffffff;
+  --text-dark: #111827;
+  --accent: #38bdf8;
+  --border-soft: rgba(255, 255, 255, 0.2);
+  --theme-tint: #ffd700;
+  --phase-tint: rgb(255, 255, 179);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.scene.active {
+  display: flex;
+}
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background-image: url("assets/pelourinho.png");
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  transition: filter 0.25s ease;
+}
+
+.fases-bg {
+  filter: saturate(0.85) brightness(1.08);
+}
+
+.bg-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 28, 0.42);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.light-scrim {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* --- MENU PRINCIPAL --- */
+.btn-som {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+  background: #1e293b;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.btn-som img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.menu-title {
+  font-size: clamp(2.1rem, 8vw, 3.1rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #ff1e1e;
+  -webkit-text-stroke: 2px #ffffff;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.menu-buttons {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.menu-btn {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.menu-btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.btn-difficulty {
+  background: #1e293b;
+  color: var(--theme-tint);
+  border-color: var(--theme-tint);
+}
+
+.btn-ghost {
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+}
+
+/* --- SELEÇÃO DE FASES --- */
+.btn-voltar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  padding: 0.55rem 1rem;
+  border-radius: 0.65rem;
+  border: 2px solid #0f172a;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.fases-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+  padding: 4.2rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.fases-heading {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0.35rem 0.9rem;
+  border-radius: 0.6rem;
+}
+
+.fases-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.fase-btn {
+  min-height: 54px;
+  border-radius: 0.6rem;
+  border: 2px solid rgba(15, 23, 42, 0.65);
+  background: var(--phase-tint);
+  color: #0f172a;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+  transition: transform 0.08s ease;
+}
+
+.fase-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.fase-btn:disabled {
+  background: rgba(100, 116, 139, 0.72);
+  color: rgba(255, 255, 255, 0.65);
+  cursor: not-allowed;
+}
+
+.fases-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.35rem 0.8rem;
+  border-radius: 0.65rem;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.btn-page {
+  width: 40px;
+  height: 36px;
+  border-radius: 0.45rem;
+  border: 1px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-page:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.label-pagina {
+  font-size: 1.05rem;
+  min-width: 78px;
+  text-align: center;
+}
+
+/* --- CENA PRINCIPAL (TABULEIRO) --- */
+.game-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  padding: 0.65rem 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hud-header {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.88);
+  color: #0f172a;
+  border-radius: 0.85rem;
+  padding: 0.55rem 0.8rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hud-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hud-title {
+  font-size: clamp(1.2rem, 4.5vw, 1.75rem);
+  font-weight: 900;
+  color: #0f172a;
+  text-align: center;
+}
+
+.hud-chip-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: clamp(0.88rem, 3.2vw, 1.08rem);
+  font-weight: 800;
+}
+
+.hud-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hud-objetivo {
+  text-align: right;
+  white-space: pre-line;
+  line-height: 1.25;
+}
+
+.board-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.painel-tabuleiro {
+  position: relative;
+  background: var(--panel-bg);
+  border: 2px solid var(--border-soft);
+  border-radius: 1.15rem;
+  padding: 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.board-grid {
+  position: relative;
+  display: grid;
+  gap: 4px;
+}
+
+.cell-slot {
+  position: relative;
+  width: var(--cell-size, 56px);
+  height: var(--cell-size, 56px);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.peca {
+  width: 88%;
+  height: 88%;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.peca img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+}
+
+.peca.selected {
+  filter: brightness(0.65);
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px #38bdf8;
+}
+
+.peca.special-bolinho {
+  box-shadow: inset 0 0 0 2px rgba(250, 204, 21, 0.85);
+}
+
+.peca.special-abara {
+  box-shadow: inset 0 0 0 2px rgba(74, 222, 128, 0.85);
+}
+
+.peca.special-acaraje {
+  box-shadow: inset 0 0 0 2px rgba(248, 113, 113, 0.9);
+  animation: pulseSpecial 1.2s infinite alternate;
+}
+
+.peca.dir-vertical img {
+  transform: rotate(90deg);
+}
+
+.peca.hit-flash {
+  filter: brightness(1.6) saturate(1.8);
+}
+
+.peca.dying {
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.hp-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  pointer-events: none;
+}
+
+@keyframes pulseSpecial {
+  from {
+    transform: scale(0.97);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-particle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: burstOut 0.45s ease-out forwards;
+}
+
+@keyframes burstOut {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+  }
+}
+
+/* --- PAINEL FIM DE JOGO --- */
+.end-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.end-overlay.hidden {
+  display: none;
+}
+
+.end-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--card-fim-bg);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 1rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.end-title {
+  font-size: 1.65rem;
+  font-weight: 900;
+  margin-bottom: 0.65rem;
+  white-space: pre-line;
+}
+
+.end-title.win {
+  color: #4ade80;
+}
+
+.end-title.lose {
+  color: #f87171;
+}
+
+.end-message {
+  font-size: 1rem;
+  color: #f8fafc;
+  margin-bottom: 1.25rem;
+  white-space: pre-line;
+}
+
+.end-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.end-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.end-btn.primary {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+}
+
+.end-btn.secondary {
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}

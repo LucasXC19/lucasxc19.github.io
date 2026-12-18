@@ -19,11 +19,20 @@ const PROJETOS = [
     acao: "Jogar agora →"
   },
   {
+    imagem: "./assets/card_tabuleirinho-web.png",
+    icone: "🎲",
+    badge: "Jogo Web",
+    titulo: "Tabuleirinho Web",
+    descricao: "Jogo Match-3 ambientado em Salvador, com fases, obstáculos, combos e retorno ao hub.",
+    url: "./tabuleirinho-web/",
+    acao: "Jogar agora →"
+  },
+  {
     imagem: "./assets/card_tabuleirinho.jpeg",
     icone: "📱",
     badge: "Android • APK",
-    titulo: "Tabuleirinho",
-    descricao: "Jogo Match-3 ambientado em Salvador. Baixe a versão para Android.",
+    titulo: "Tabuleirinho (APK)",
+    descricao: "Versão empacotada para instalação direta no Android.",
     url: "./tabuleirinho/",
     acao: "Baixar APK →"
   },

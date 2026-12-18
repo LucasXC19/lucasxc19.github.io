@@ -1,0 +1,18 @@
+{
+  "1": { 
+	"jogadas": 10, 
+	"objetivos": [{"tipo": "pontos", "qtd": 500}], 
+	"obstaculos": [] },
+  "2": { 
+	"jogadas": 12, 
+	"objetivos": [{"tipo": "coleta", "id": "coentro", "qtd": 10}], 
+	"obstaculos": []},
+  "3": { 
+	"jogadas": 15, 
+	"objetivos": [{"tipo": "destruir", "id": "coco", "qtd": 2}], 
+	"obstaculos": [{"id": "quiabo", "qtd": 2}, {"id": "coco", "qtd": 2}] },
+	"4": { 
+	"jogadas": 12, 
+	"objetivos": [{"tipo": "coleta", "id": "amendoim", "qtd": 12}, {"tipo": "coleta", "id": "camarao", "qtd": 8}], 
+	"obstaculos": [{"id": "quiabo", "qtd": 2}, {"id": "coco", "qtd": 3}]},
+}

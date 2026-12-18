@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tabuleirinho</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- CENA 1: MENU PRINCIPAL -->
+    <section id="sceneMenu" class="scene active" aria-label="Menu Principal">
+      <div class="bg-layer menu-bg"></div>
+      <div class="bg-scrim"></div>
+
+      <button id="btnSom" class="btn-som" type="button" aria-label="Alternar som">
+        <img id="imgSom" src="assets/som.jpg" alt="Som ligado" />
+      </button>
+
+      <div class="menu-content">
+        <h1 class="menu-title">TABULEIRINHO</h1>
+
+        <div class="menu-buttons">
+          <button id="btnJogar" class="menu-btn btn-primary" type="button">JOGAR</button>
+          <button id="btnFases" class="menu-btn btn-secondary" type="button">SELECIONAR FASE</button>
+          <button id="btnDificuldade" class="menu-btn btn-difficulty" type="button">3. BATENO CERTO</button>
+          <button id="btnSair" class="menu-btn btn-ghost" type="button">SAIR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 2: SELEÇÃO DE FASES -->
+    <section id="sceneFases" class="scene" aria-label="Seleção de Fases">
+      <div id="fasesBg" class="bg-layer fases-bg"></div>
+      <div class="bg-scrim light-scrim"></div>
+
+      <button id="btnVoltarMenu" class="btn-voltar" type="button">Voltar</button>
+
+      <div class="fases-content">
+        <h2 class="fases-heading">SELECIONAR FASE</h2>
+        <div id="gridFases" class="fases-grid"></div>
+
+        <div class="fases-pagination">
+          <button id="btnAnterior" class="btn-page" type="button" aria-label="Página anterior">&lt;</button>
+          <span id="labelPagina" class="label-pagina">1 - 20</span>
+          <button id="btnProximo" class="btn-page" type="button" aria-label="Próxima página">&gt;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 3: TABULEIRO PRINCIPAL -->
+    <section id="sceneMain" class="scene" aria-label="Tabuleiro do Jogo">
+      <div class="bg-layer main-bg"></div>
+      <div class="bg-scrim"></div>
+
+      <div class="game-layout">
+        <header class="hud-header">
+          <div class="hud-top-bar">
+            <button id="btnHudMenu" class="hud-chip-btn" type="button">Menu</button>
+            <h2 class="hud-title">Tabuleirinho</h2>
+            <button id="btnHudSom" class="hud-chip-btn" type="button" aria-label="Alternar som">🔊</button>
+          </div>
+
+          <div class="hud-stats">
+            <div class="hud-meta">
+              <div id="labelFase" class="hud-stat">FASE: 01</div>
+              <div id="labelJogadas" class="hud-stat">JOGADAS: 20</div>
+            </div>
+            <div id="labelObjetivo" class="hud-objetivo">Objetivo: 500</div>
+          </div>
+        </header>
+
+        <main class="board-stage">
+          <div id="painelTabuleiro" class="painel-tabuleiro">
+            <div id="boardGrid" class="board-grid" role="grid" aria-label="Grade do Tabuleirinho"></div>
+            <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+          </div>
+        </main>
+      </div>
+
+      <!-- PAINEL DE FIM DE JOGO -->
+      <div id="painelFimJogo" class="end-overlay hidden" role="dialog" aria-modal="true">
+        <div class="end-card">
+          <h3 id="labelFimTitulo" class="end-title">FIM DE JOGO</h3>
+          <p id="labelFimMensagem" class="end-message">Pontuação: 0</p>
+          <div class="end-actions">
+            <button id="btnFimAcao" class="end-btn primary" type="button">Continuar</button>
+            <button id="btnFimMenu" class="end-btn secondary" type="button">Voltar ao Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
